@@ -146,14 +146,16 @@ public sealed class ScientificChartPanel : Panel, ISimulationObserver
         using var labelFont = new Font("Segoe UI", 7.6f, FontStyle.Bold);
         using var tickFont = new Font("Consolas", 7.2f, FontStyle.Regular);
 
-        g.DrawString(title, titleFont, Brushes.MidnightBlue, box.Left + 8, box.Top + 4);
+        g.DrawString(title, titleFont, Brushes.MidnightBlue, box.Left + 8, box.Top + 3);
 
-        // Legend at top-right
-        DrawLegendInline(g, box.Right - 365, box.Top + 5, seriesAName, seriesAColor, seriesBName, seriesBColor, tickFont);
+        bool compactHeader = box.Width < 800;
+        int legendX = compactHeader ? box.Left + 52 : box.Right - 365;
+        int legendY = compactHeader ? box.Top + 19 : box.Top + 4;
+        DrawLegendInline(g, legendX, legendY, seriesAName, seriesAColor, seriesBName, seriesBColor, tickFont);
 
         int marginLeft = 52;
         int marginRight = 16;
-        int marginTop = 26;
+        int marginTop = compactHeader ? 36 : 26;
         int marginBottom = 30;
 
         Rectangle plot = new(
@@ -256,7 +258,7 @@ public sealed class ScientificChartPanel : Panel, ISimulationObserver
         Color colorB,
         Font font)
     {
-        int safeX = Math.Max(220, x);
+        int safeX = Math.Max(8, x);
         using var penA = new Pen(colorA, 2.5f);
         using var penB = new Pen(colorB, 2.5f);
 
