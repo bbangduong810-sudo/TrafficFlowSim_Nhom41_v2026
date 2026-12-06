@@ -3,7 +3,7 @@
 **Đề tài:** Mô phỏng dòng chảy giao thông đô thị và điều khiển đèn tín hiệu tại nút giao  
 **Loại đề tài:** Ứng dụng Khoa học Tính toán (KHTT) — Nhánh C (kết hợp Động lực học vi mô ODE & Điều khiển Hệ rời rạc)  
 **Học phần:** Lập trình Hướng đối tượng (`MI4090` – K69, Khoa Toán – Tin, Đại học Bách khoa Hà Nội)  
-**Quy mô nhóm:** 01 sinh viên (Mã nhóm: **41**)
+**Sinh viên thực hiện:** Nguyễn Xuân Bắc — MSSV: `202418845` (Nhóm 01 sinh viên — Mã nhóm: **41**)
 
 ---
 
