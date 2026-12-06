@@ -120,8 +120,8 @@ public sealed class WebsterOptimalPolicy : ISignalControlPolicy
             CountApproachingVehicles(intersection.GetLane(ApproachDirection.East)),
             CountApproachingVehicles(intersection.GetLane(ApproachDirection.West)));
 
-        // Convert spatial density over approach zone (~108m at ~10 m/s -> ~11s travel window) to hourly flow rate
-        const double windowToHourlyFactor = 3600.0 / 18.0;
+        // Convert spatial vehicle count in approach zone to demand flow proxy (veh/h)
+        const double windowToHourlyFactor = 115.0;
         double instantNsFlow = nsCriticalCount * windowToHourlyFactor;
         double instantEwFlow = ewCriticalCount * windowToHourlyFactor;
 
@@ -236,16 +236,17 @@ public sealed class MaxPressureAdaptivePolicy : ISignalControlPolicy
             return false;
         }
 
-        if (elapsedGreenSeconds >= MaxGreenSeconds)
-        {
-            return true;
-        }
-
         SignalAxis opposingAxis = activeAxis == SignalAxis.NorthSouth ? SignalAxis.EastWest : SignalAxis.NorthSouth;
         double opposingPressure = intersection.GetAxisPressure(opposingAxis, WaitAgingBeta);
         if (opposingPressure <= 1e-6)
         {
-            return false; // Keep green if nobody is waiting on the cross street!
+            return false; // Never switch away from an active stream when zero vehicles are waiting on cross street
+        }
+
+        // Anti-starvation upper bound when opposing vehicles are waiting
+        if (elapsedGreenSeconds >= MaxGreenSeconds)
+        {
+            return true;
         }
 
         // 1. Actuated Gap-Out check: no vehicle on active axis within detection zone upstream of stop-line
@@ -254,10 +255,10 @@ public sealed class MaxPressureAdaptivePolicy : ISignalControlPolicy
             return true;
         }
 
-        // 2. Max-Pressure dominance switch after minimum green buffer
+        // 2. Severe opposing pressure dominance switch after platoon discharge buffer
         double activePressure = intersection.GetAxisPressure(activeAxis, WaitAgingBeta);
-        if (elapsedGreenSeconds >= MinGreenSeconds + 4.0
-            && opposingPressure > PressureSwitchRatio * Math.Max(0.5, activePressure))
+        if (elapsedGreenSeconds >= MinGreenSeconds + 10.0
+            && opposingPressure > 2.4 * Math.Max(1.0, activePressure))
         {
             return true;
         }

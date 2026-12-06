@@ -340,7 +340,7 @@ public sealed class IntersectionCanvasPanel : Panel, ISimulationObserver
             return;
         }
 
-        Rectangle card = new(plotArea.Left + 8, plotArea.Top + 8, 232, 102);
+        Rectangle card = new(plotArea.Left + 8, plotArea.Top + 8, 318, 102);
         using var cardBg = new SolidBrush(Color.FromArgb(228, 18, 30, 48));
         using var cardBorder = new Pen(Color.FromArgb(90, 145, 215), 1f);
         g.FillRectangle(cardBg, card);

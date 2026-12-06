@@ -149,7 +149,7 @@ public sealed class ScientificChartPanel : Panel, ISimulationObserver
         g.DrawString(title, titleFont, Brushes.MidnightBlue, box.Left + 8, box.Top + 4);
 
         // Legend at top-right
-        DrawLegendInline(g, box.Right - 310, box.Top + 5, seriesAName, seriesAColor, seriesBName, seriesBColor, tickFont);
+        DrawLegendInline(g, box.Right - 365, box.Top + 5, seriesAName, seriesAColor, seriesBName, seriesBColor, tickFont);
 
         int marginLeft = 52;
         int marginRight = 16;
@@ -256,14 +256,14 @@ public sealed class ScientificChartPanel : Panel, ISimulationObserver
         Color colorB,
         Font font)
     {
-        int safeX = Math.Max(180, x);
+        int safeX = Math.Max(220, x);
         using var penA = new Pen(colorA, 2.5f);
         using var penB = new Pen(colorB, 2.5f);
 
         g.DrawLine(penA, safeX, y + 6, safeX + 14, y + 6);
         g.DrawString(nameA, font, Brushes.Black, safeX + 17, y);
 
-        int secondX = safeX + 148;
+        int secondX = safeX + 172;
         g.DrawLine(penB, secondX, y + 6, secondX + 14, y + 6);
         g.DrawString(nameB, font, Brushes.Black, secondX + 17, y);
     }

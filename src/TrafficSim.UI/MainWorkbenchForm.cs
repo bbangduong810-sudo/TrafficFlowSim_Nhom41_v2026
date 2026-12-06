@@ -49,6 +49,8 @@ public sealed class MainWorkbenchForm : Form, ISimulationObserver
     private DataGridView _gridSteps = null!;
     private DataGridView _gridBenchmark = null!;
     private TabControl _bottomTabs = null!;
+    private SplitContainer _mainSplit = null!;
+    private SplitContainer _rightSplit = null!;
 
     private readonly List<(string FileName, string FullPath)> _presetEntries = new();
     private bool _isRunning;
@@ -294,42 +296,55 @@ public sealed class MainWorkbenchForm : Form, ISimulationObserver
         var leftSidebar = BuildLeftParameterSidebar();
 
         // 4. Main Center-Right Workspace Split
-        var mainSplit = new SplitContainer
+        _mainSplit = new SplitContainer
         {
             Dock = DockStyle.Fill,
             Orientation = Orientation.Vertical,
-            SplitterDistance = 540,
             SplitterWidth = 6,
             BackColor = Color.FromArgb(215, 222, 232)
         };
 
         _canvasPanel = new IntersectionCanvasPanel { Dock = DockStyle.Fill };
-        mainSplit.Panel1.Padding = new Padding(6);
-        mainSplit.Panel1.Controls.Add(_canvasPanel);
+        _mainSplit.Panel1.Padding = new Padding(6);
+        _mainSplit.Panel1.Controls.Add(_canvasPanel);
 
-        var rightSplit = new SplitContainer
+        _rightSplit = new SplitContainer
         {
             Dock = DockStyle.Fill,
             Orientation = Orientation.Horizontal,
-            SplitterDistance = 420,
             SplitterWidth = 6,
             BackColor = Color.FromArgb(215, 222, 232)
         };
 
         _chartPanel = new ScientificChartPanel { Dock = DockStyle.Fill };
-        rightSplit.Panel1.Padding = new Padding(4);
-        rightSplit.Panel1.Controls.Add(_chartPanel);
+        _rightSplit.Panel1.Padding = new Padding(4);
+        _rightSplit.Panel1.Controls.Add(_chartPanel);
 
         _bottomTabs = BuildBottomDataTabs();
-        rightSplit.Panel2.Padding = new Padding(4);
-        rightSplit.Panel2.Controls.Add(_bottomTabs);
+        _rightSplit.Panel2.Padding = new Padding(4);
+        _rightSplit.Panel2.Controls.Add(_bottomTabs);
 
-        mainSplit.Panel2.Controls.Add(rightSplit);
+        _mainSplit.Panel2.Controls.Add(_rightSplit);
 
-        Controls.Add(mainSplit);
+        Controls.Add(_mainSplit);
         Controls.Add(leftSidebar);
         Controls.Add(statusPanel);
         Controls.Add(topBar);
+
+        Shown += (_, _) => ApplyBalancedSplitProportions();
+        Resize += (_, _) => ApplyBalancedSplitProportions();
+    }
+
+    public void ApplyBalancedSplitProportions()
+    {
+        if (_mainSplit.Width > 300)
+        {
+            _mainSplit.SplitterDistance = (int)(_mainSplit.Width * 0.48);
+        }
+        if (_rightSplit.Height > 240)
+        {
+            _rightSplit.SplitterDistance = (int)(_rightSplit.Height * 0.62);
+        }
     }
 
     private Panel BuildLeftParameterSidebar()

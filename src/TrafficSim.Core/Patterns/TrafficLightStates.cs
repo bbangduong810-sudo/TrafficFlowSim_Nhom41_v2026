@@ -46,13 +46,17 @@ public sealed class GreenPhaseState : ITrafficLightState
         NumericGuard.EnsurePositive(dt, nameof(dt));
 
         _elapsedSeconds += dt;
+        bool hasOpposingDemand = CheckOpposingDemand(controller);
         bool earlySwitch = controller.Policy.ShouldTerminateGreenEarly(
             ActiveAxis,
             _elapsedSeconds,
             controller.Intersection,
             controller.BaseTimingPlan);
 
-        if (_elapsedSeconds >= _targetGreenSeconds || earlySwitch)
+        bool timeExpired = _elapsedSeconds >= _targetGreenSeconds
+            && (controller.Policy.PolicyCode == "FIXED" || hasOpposingDemand || _elapsedSeconds >= 120.0);
+
+        if (timeExpired || earlySwitch)
         {
             // Guard: Green MUST always transition through Yellow clearance (never directly to Red or opposing Green)
             controller.TransitionToState(new YellowPhaseState(ActiveAxis));
@@ -61,6 +65,12 @@ public sealed class GreenPhaseState : ITrafficLightState
 
         double remaining = Math.Max(0.0, _targetGreenSeconds - _elapsedSeconds);
         controller.SyncIntersectionLights(NorthSouthAspect, EastWestAspect, remaining);
+    }
+
+    private bool CheckOpposingDemand(TrafficLightController controller)
+    {
+        SignalAxis opposing = ActiveAxis == SignalAxis.NorthSouth ? SignalAxis.EastWest : SignalAxis.NorthSouth;
+        return controller.Intersection.GetAxisPressure(opposing, 0.0) > 1e-6;
     }
 }
 
