@@ -1,0 +1,13 @@
+﻿PolicyCode,PolicyName,TargetVehicles_N,ExecutedSteps,Elapsed_ms,AverageWait_s,Throughput_vehPerMin,MeanSpeed_mps,DischargedVehicles
+FIXED,"Fixed-Cycle Pre-timed",60,800,3.417,7.2846,16.5000,6.3711,44
+WEBSTER,"Webster Optimal Cycle (1958)",60,800,4.623,3.2692,16.5000,9.9716,44
+MAX_PRESSURE,"Max-Pressure Adaptive (Actuated)",60,800,3.768,3.4154,16.8750,8.6234,45
+FIXED,"Fixed-Cycle Pre-timed",150,900,7.474,8.5213,31.6667,6.2193,95
+WEBSTER,"Webster Optimal Cycle (1958)",150,900,9.887,13.3863,29.0000,6.5281,87
+MAX_PRESSURE,"Max-Pressure Adaptive (Actuated)",150,900,12.805,7.7066,31.6667,6.0313,95
+FIXED,"Fixed-Cycle Pre-timed",300,1800,30.449,25.5853,44.0000,5.0273,264
+WEBSTER,"Webster Optimal Cycle (1958)",300,1800,34.140,29.4573,42.3333,3.7771,254
+MAX_PRESSURE,"Max-Pressure Adaptive (Actuated)",300,1800,37.780,27.6133,44.6667,3.6241,268
+FIXED,"Fixed-Cycle Pre-timed",500,3000,56.685,27.0180,46.9000,4.2752,469
+WEBSTER,"Webster Optimal Cycle (1958)",500,3000,66.888,33.5200,45.2000,3.9605,452
+MAX_PRESSURE,"Max-Pressure Adaptive (Actuated)",500,3000,80.126,31.5624,45.9000,4.2710,459

@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" font-family="Consolas, Segoe UI, sans-serif">
+  <defs>
+    <!-- Inheritance hollow triangle -->
+    <marker id="inh" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <polygon points="0,0 11,6 0,12" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+    <!-- Realization hollow triangle -->
+    <marker id="real" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <polygon points="0,0 11,6 0,12" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+    </marker>
+    <!-- Association / Dependency open arrow -->
+    <marker id="assoc" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <!-- Composition filled diamond -->
+    <marker id="comp" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="1,5 7,1 13,5 7,9" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+    </marker>
+    <!-- Aggregation hollow diamond -->
+    <marker id="aggr" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="1,5 7,1 13,5 7,9" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="940" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1440" height="42" fill="#0f172a"/>
+  <text x="20" y="27" fill="#ffffff" font-family="Segoe UI" font-size="15.5" font-weight="bold">UML 2.5 CLASS DIAGRAM TỔNG THỂ — ĐỒNG BỘ 100% MÃ NGUỒN C# &amp; ĐỦ 6 QUAN HỆ VÒNG ĐỜI (NHÓM 41)</text>
+
+  <!-- ROW 1: ENGINE, OBSERVER, FACTORY, CONTROLLER, STRATEGY -->
+  <!-- SimulationRunner -->
+  <g transform="translate(20,58)">
+    <rect width="315" height="162" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" rx="3"/>
+    <rect width="315" height="24" fill="#1e40af"/>
+    <text x="157" y="16" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">SimulationRunner</text>
+    <line x1="0" y1="88" x2="315" y2="88" stroke="#cbd5e1"/>
+    <text x="8" y="40" font-size="10.2" fill="#1e293b">- _observers: List&lt;ISimulationObserver&gt;</text>
+    <text x="8" y="54" font-size="10.2" fill="#1e293b">- _rng: IRandomGenerator</text>
+    <text x="8" y="68" font-size="10.2" fill="#1e293b">+ Intersection: Intersection {get}</text>
+    <text x="8" y="82" font-size="10.2" fill="#1e293b">+ SignalController: TrafficLightController</text>
+    <text x="8" y="103" font-size="10.2" fill="#0f172a">+ Subscribe(obs: ISimulationObserver): void</text>
+    <text x="8" y="117" font-size="10.2" fill="#0f172a">+ Unsubscribe(obs: ISimulationObserver): void</text>
+    <text x="8" y="131" font-size="10.2" fill="#0f172a">+ ChangePolicyAtRuntime(p: ISignalControlPolicy)</text>
+    <text x="8" y="145" font-size="10.2" fill="#0f172a">+ Step(): StepMetricsSnapshot</text>
+    <text x="8" y="158" font-size="10.2" fill="#0f172a">+ Reset(): void</text>
+  </g>
+
+  <!-- ISimulationObserver -->
+  <g transform="translate(385,58)">
+    <rect width="275" height="106" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6" rx="3"/>
+    <rect width="275" height="32" fill="#0284c7"/>
+    <text x="137" y="13" text-anchor="middle" fill="#e0f2fe" font-size="9.5">«interface»</text>
+    <text x="137" y="27" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11.5">ISimulationObserver</text>
+    <text x="8" y="50" font-size="10" fill="#0f172a">+ OnStepCompleted(i: Intersection,</text>
+    <text x="18" y="63" font-size="10" fill="#0f172a">s: StepMetricsSnapshot): void</text>
+    <text x="8" y="79" font-size="10" fill="#0f172a">+ OnSimulationReset(...): void</text>
+    <text x="8" y="95" font-size="10" fill="#0f172a">+ OnSimulationError(err): void</text>
+  </g>
+
+  <!-- TrafficLightController -->
+  <g transform="translate(705,58)">
+    <rect width="310" height="150" fill="#ffffff" stroke="#1e40af" stroke-width="1.8" rx="3"/>
+    <rect width="310" height="24" fill="#1e40af"/>
+    <text x="155" y="16" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">TrafficLightController</text>
+    <line x1="0" y1="84" x2="310" y2="84" stroke="#cbd5e1"/>
+    <text x="8" y="40" font-size="10.2" fill="#1e293b">+ Intersection: Intersection {get}</text>
+    <text x="8" y="54" font-size="10.2" fill="#1e293b">+ BaseTimingPlan: SignalTimingPlan</text>
+    <text x="8" y="68" font-size="10.2" fill="#1e293b">+ Policy: ISignalControlPolicy {get}</text>
+    <text x="8" y="80" font-size="10.2" fill="#1e293b">+ CurrentState: ITrafficLightState {get}</text>
+    <text x="8" y="98" font-size="10.2" fill="#0f172a">+ SetPolicy(newPolicy: ISignalControlPolicy)</text>
+    <text x="8" y="113" font-size="10.2" fill="#0f172a">+ TransitionToState(s: ITrafficLightState)</text>
+    <text x="8" y="128" font-size="10.2" fill="#0f172a">+ Tick(dt: double): void</text>
+    <text x="8" y="143" font-size="10.2" fill="#0f172a">+ Reset(): void</text>
+  </g>
+
+  <!-- ISignalControlPolicy -->
+  <g transform="translate(1070,58)">
+    <rect width="348" height="122" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6" rx="3"/>
+    <rect width="348" height="32" fill="#0284c7"/>
+    <text x="174" y="13" text-anchor="middle" fill="#e0f2fe" font-size="9.5">«interface» (GoF Strategy)</text>
+    <text x="174" y="27" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11.5">ISignalControlPolicy</text>
+    <text x="8" y="49" font-size="10" fill="#0f172a">+ PolicyCode: string / + DisplayName: string</text>
+    <text x="8" y="65" font-size="10" fill="#0f172a">+ ComputeGreenDuration(axis, inter, plan): double</text>
+    <text x="8" y="81" font-size="10" fill="#0f172a">+ ShouldTerminateGreenEarly(...): bool</text>
+    <text x="8" y="97" font-size="10" fill="#0f172a">+ ObserveStep(inter: Intersection, dt: double): void</text>
+    <text x="8" y="113" font-size="10" fill="#0f172a">+ Reset(): void</text>
+  </g>
+
+  <!-- Concrete Strategies -->
+  <g transform="translate(1065,222)">
+    <rect width="112" height="68" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" rx="3"/>
+    <rect width="112" height="20" fill="#0f766e"/>
+    <text x="56" y="14" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="10">FixedCyclePolicy</text>
+    <text x="6" y="36" font-size="9.2" fill="#334155">+ PolicyCode="FIXED"</text>
+    <text x="6" y="50" font-size="9.2" fill="#334155">+ ComputeGreen..()</text>
+    <text x="6" y="62" font-size="9" fill="#64748b">O(1) Pre-timed</text>
+  </g>
+  <g transform="translate(1184,222)">
+    <rect width="116" height="68" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" rx="3"/>
+    <rect width="116" height="20" fill="#0f766e"/>
+    <text x="58" y="14" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="9.6">WebsterOptimalPolicy</text>
+    <text x="5" y="36" font-size="9" fill="#334155">- _emaAlpha: double</text>
+    <text x="5" y="50" font-size="9" fill="#334155" text-decoration="underline">+ ComputeAnalytical..()</text>
+    <text x="5" y="62" font-size="8.8" fill="#64748b">C*=(1.5L+5)/(1-Y)</text>
+  </g>
+  <g transform="translate(1307,222)">
+    <rect width="114" height="68" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" rx="3"/>
+    <rect width="114" height="20" fill="#0f766e"/>
+    <text x="57" y="14" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="9.5">MaxPressurePolicy</text>
+    <text x="5" y="36" font-size="9" fill="#334155">+ Min/MaxGreen: double</text>
+    <text x="5" y="50" font-size="9" fill="#334155">+ WaitAgingBeta: double</text>
+    <text x="5" y="62" font-size="8.8" fill="#64748b">Actuated + PCU</text>
+  </g>
+
+  <!-- ROW 2: FACTORY, INTERSECTION, STATE MACHINE -->
+  <!-- IVehicleFactory + MixedUrbanVehicleFactory -->
+  <g transform="translate(20,262)">
+    <rect width="265" height="82" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" rx="3"/>
+    <rect width="265" height="30" fill="#0284c7"/>
+    <text x="132" y="12" text-anchor="middle" fill="#e0f2fe" font-size="9.5">«interface» (GoF Factory Method)</text>
+    <text x="132" y="25" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">IVehicleFactory</text>
+    <text x="8" y="48" font-size="9.8" fill="#0f172a">+ CreateVehicle(id, dir, posS,</text>
+    <text x="16" y="62" font-size="9.8" fill="#0f172a">speedV, spawnT, rng): Vehicle</text>
+  </g>
+  <g transform="translate(20,375)">
+    <rect width="265" height="86" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" rx="3"/>
+    <rect width="265" height="22" fill="#7c3aed"/>
+    <text x="132" y="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">MixedUrbanVehicleFactory</text>
+    <text x="8" y="39" font-size="9.8" fill="#1e293b">+ CarShare / BusShare / MotorbikeShare</text>
+    <line x1="0" y1="48" x2="265" y2="48" stroke="#cbd5e1"/>
+    <text x="8" y="65" font-size="9.8" fill="#0f172a">+ CreateVehicle(...): Vehicle</text>
+    <text x="8" y="79" font-size="9" fill="#6d28d9">Invariant: Σ P_kind == 1.0</text>
+  </g>
+
+  <!-- Intersection (Aggregate Root) -->
+  <g transform="translate(340,250)">
+    <rect width="335" height="165" fill="#ffffff" stroke="#b45309" stroke-width="2" rx="3"/>
+    <rect width="335" height="25" fill="#b45309"/>
+    <text x="167" y="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Intersection (Aggregate Root)</text>
+    <line x1="0" y1="88" x2="335" y2="88" stroke="#cbd5e1"/>
+    <text x="8" y="41" font-size="10" fill="#1e293b">- _lanes: Dictionary&lt;ApproachDirection, ApproachLane&gt;</text>
+    <text x="8" y="56" font-size="10" fill="#1e293b">+ NorthSouthLight: TrafficLight {get}</text>
+    <text x="8" y="71" font-size="10" fill="#1e293b">+ EastWestLight: TrafficLight {get}</text>
+    <text x="8" y="83" font-size="10" fill="#1e293b">+ TotalActiveVehicles / TotalExitedVehicles: int</text>
+    <text x="8" y="103" font-size="10" fill="#0f172a">+ ApplySignalState(ns, ew, rem): void [ConflictGuard]</text>
+    <text x="8" y="118" font-size="10" fill="#0f172a">+ StepAllLanes(dt, integrator): int</text>
+    <text x="8" y="133" font-size="10" fill="#0f172a">+ GetAxisPressure(axis, beta): double</text>
+    <text x="8" y="148" font-size="10" fill="#0f172a">+ ComputeMeanSpeedMps() / ComputeAverageWaitSeconds()</text>
+  </g>
+
+  <!-- ITrafficLightState + Concrete States -->
+  <g transform="translate(725,250)">
+    <rect width="295" height="104" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6" rx="3"/>
+    <rect width="295" height="30" fill="#0284c7"/>
+    <text x="147" y="12" text-anchor="middle" fill="#e0f2fe" font-size="9.5">«interface» (GoF State)</text>
+    <text x="147" y="25" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11.5">ITrafficLightState</text>
+    <text x="8" y="47" font-size="9.8" fill="#0f172a">+ PhaseName: string / + ActiveAxis: SignalAxis</text>
+    <text x="8" y="62" font-size="9.8" fill="#0f172a">+ NorthSouthAspect / EastWestAspect: LightColor</text>
+    <text x="8" y="78" font-size="9.8" fill="#0f172a">+ Enter(ctrl: TrafficLightController): void</text>
+    <text x="8" y="93" font-size="9.8" fill="#0f172a">+ Tick(ctrl: TrafficLightController, dt: double): void</text>
+  </g>
+
+  <g transform="translate(715,392)">
+    <rect width="102" height="62" fill="#ffffff" stroke="#15803d" stroke-width="1.5" rx="3"/>
+    <rect width="102" height="19" fill="#15803d"/>
+    <text x="51" y="13" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="9.5">GreenPhaseState</text>
+    <text x="5" y="34" font-size="8.8" fill="#334155">- _elapsed: double</text>
+    <text x="5" y="48" font-size="8.8" fill="#334155">+ Enter() / + Tick()</text>
+  </g>
+  <g transform="translate(825,392)">
+    <rect width="104" height="62" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5" rx="3"/>
+    <rect width="104" height="19" fill="#ca8a04"/>
+    <text x="52" y="13" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="9.5">YellowPhaseState</text>
+    <text x="5" y="34" font-size="8.8" fill="#334155">- _yellowDur: double</text>
+    <text x="5" y="48" font-size="8.8" fill="#334155">+ Enter() / + Tick()</text>
+  </g>
+  <g transform="translate(937,392)">
+    <rect width="112" height="62" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" rx="3"/>
+    <rect width="112" height="19" fill="#dc2626"/>
+    <text x="56" y="13" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="9.2">AllRedClearanceState</text>
+    <text x="5" y="34" font-size="8.8" fill="#334155">- _nextAxis: SignalAxis</text>
+    <text x="5" y="48" font-size="8.8" fill="#334155">+ Enter() / + Tick()</text>
+  </g>
+
+  <!-- Value Object: SignalTimingPlan -->
+  <g transform="translate(1070,330)">
+    <rect width="348" height="124" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" rx="3"/>
+    <rect width="348" height="28" fill="#d97706"/>
+    <text x="174" y="12" text-anchor="middle" fill="#fef3c7" font-size="9.2">«value object, immutable»</text>
+    <text x="174" y="24" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">SignalTimingPlan</text>
+    <text x="8" y="45" font-size="9.8" fill="#1e293b">+ NorthSouthGreenSeconds / EastWestGreenSeconds: double</text>
+    <text x="8" y="60" font-size="9.8" fill="#1e293b">+ YellowSeconds / AllRedSeconds: double</text>
+    <text x="8" y="75" font-size="9.8" fill="#1e293b">+ TotalLostTimeSeconds / CycleLengthSeconds: double</text>
+    <line x1="0" y1="83" x2="348" y2="83" stroke="#fde68a"/>
+    <text x="8" y="99" font-size="9.8" fill="#0f172a">+ GetGreenDuration(axis: SignalAxis): double</text>
+    <text x="8" y="114" font-size="9.8" fill="#0f172a" text-decoration="underline">+ operator *(plan: SignalTimingPlan, factor: double)</text>
+  </g>
+
+  <!-- ROW 3: APPROACH LANE, TRAFFIC LIGHT, VEHICLE HIERARCHY, VALUE OBJECTS -->
+  <!-- TrafficLight -->
+  <g transform="translate(20,505)">
+    <rect width="265" height="110" fill="#ffffff" stroke="#b45309" stroke-width="1.6" rx="3"/>
+    <rect width="265" height="22" fill="#b45309"/>
+    <text x="132" y="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11.5">TrafficLight</text>
+    <text x="8" y="38" font-size="9.8" fill="#1e293b">+ Axis: SignalAxis {get}</text>
+    <text x="8" y="52" font-size="9.8" fill="#1e293b">+ CurrentColor: LightColor {get}</text>
+    <text x="8" y="66" font-size="9.8" fill="#1e293b">+ RemainingPhaseSeconds: double {get}</text>
+    <line x1="0" y1="73" x2="265" y2="73" stroke="#cbd5e1"/>
+    <text x="8" y="89" font-size="9.8" fill="#0f172a">+ UpdateSignalAspect(color, rem): void</text>
+    <text x="8" y="104" font-size="9.8" fill="#0f172a">+ MustStopBeforeLine(dist, v, b): bool</text>
+  </g>
+
+  <!-- ApproachLane -->
+  <g transform="translate(320,490)">
+    <rect width="315" height="135" fill="#ffffff" stroke="#b45309" stroke-width="1.6" rx="3"/>
+    <rect width="315" height="22" fill="#b45309"/>
+    <text x="157" y="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11.5">ApproachLane</text>
+    <text x="8" y="38" font-size="9.8" fill="#1e293b">- _vehicles: List&lt;Vehicle&gt;</text>
+    <text x="8" y="52" font-size="9.8" fill="#1e293b">+ Vehicles: IReadOnlyList&lt;Vehicle&gt; {get}</text>
+    <text x="8" y="66" font-size="9.8" fill="#1e293b">+ StopLinePositionMeters: double {get}</text>
+    <line x1="0" y1="74" x2="315" y2="74" stroke="#cbd5e1"/>
+    <text x="8" y="90" font-size="9.8" fill="#0f172a">+ TryEnqueueVehicle(v: Vehicle): bool</text>
+    <text x="8" y="105" font-size="9.8" fill="#0f172a">+ StepVehicles(dt, light, integrator): int</text>
+    <text x="8" y="120" font-size="9.8" fill="#0f172a">+ ComputeQueuePressure(beta: double): double</text>
+  </g>
+
+  <!-- Abstract Vehicle -->
+  <g transform="translate(680,490)">
+    <rect width="340" height="162" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="3"/>
+    <rect width="340" height="30" fill="#1e293b"/>
+    <text x="170" y="12" text-anchor="middle" fill="#cbd5e1" font-size="9.5">{abstract}</text>
+    <text x="170" y="25" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12" font-style="italic">Vehicle</text>
+    <text x="8" y="45" font-size="9.8" fill="#1e293b">+ Id: int / + Kind: VehicleKind / + Direction: ApproachDirection</text>
+    <text x="8" y="59" font-size="9.8" fill="#1e293b">+ LengthMeters: double / + PcuEquivalent: double</text>
+    <text x="8" y="73" font-size="9.8" fill="#1e293b">+ IdmParams: IdmParameters / + State: KinematicState</text>
+    <text x="8" y="87" font-size="9.8" fill="#1e293b">+ AccumulatedWaitSeconds: double {get}</text>
+    <line x1="0" y1="95" x2="340" y2="95" stroke="#cbd5e1"/>
+    <text x="8" y="111" font-size="9.8" fill="#0f172a"># virtual RefineUpdatedState(s: KinematicState): KinematicState</text>
+    <text x="8" y="127" font-size="9.8" fill="#0f172a">+ UpdateDynamics(dt, integrator, ...): void</text>
+    <text x="8" y="143" font-size="9.8" fill="#0f172a">+ ComputeWorldPosition(centerS, offset): Vector2D</text>
+  </g>
+
+  <!-- Subclasses: Car, Bus, Motorbike -->
+  <g transform="translate(665,705)">
+    <rect width="115" height="72" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" rx="3"/>
+    <rect width="115" height="20" fill="#1d4ed8"/>
+    <text x="57" y="14" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="10.5">Car</text>
+    <text x="6" y="36" font-size="9" fill="#1e293b">L=4.5m, PCU=1.0</text>
+    <text x="6" y="50" font-size="9" fill="#1e293b">v0 = 13.89 m/s</text>
+    <text x="6" y="64" font-size="8.8" fill="#1d4ed8" text-decoration="underline">+ CreateDefaultIdm()</text>
+  </g>
+  <g transform="translate(792,705)">
+    <rect width="122" height="72" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6" rx="3"/>
+    <rect width="122" height="20" fill="#c2410c"/>
+    <text x="61" y="14" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="10.5">Bus</text>
+    <text x="6" y="36" font-size="9" fill="#1e293b">L=11.0m, PCU=2.5</text>
+    <text x="6" y="50" font-size="9" fill="#1e293b"># override Refine..()</text>
+    <text x="6" y="64" font-size="8.8" fill="#9a3412">Comfort Decel Limit</text>
+  </g>
+  <g transform="translate(926,705)">
+    <rect width="122" height="72" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6" rx="3"/>
+    <rect width="122" height="20" fill="#15803d"/>
+    <text x="61" y="14" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="10.5">Motorbike</text>
+    <text x="6" y="36" font-size="9" fill="#1e293b">L=2.0m, PCU=0.3</text>
+    <text x="6" y="50" font-size="9" fill="#1e293b"># override Refine..()</text>
+    <text x="6" y="64" font-size="8.8" fill="#166534">Agile Start Boost</text>
+  </g>
+
+  <!-- Math Value Objects & Integrator on Right/Bottom -->
+  <g transform="translate(1070,482)">
+    <rect width="348" height="116" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" rx="3"/>
+    <rect width="348" height="26" fill="#d97706"/>
+    <text x="174" y="11" text-anchor="middle" fill="#fef3c7" font-size="9">«value object, immutable»</text>
+    <text x="174" y="22" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">IdmParameters</text>
+    <text x="8" y="42" font-size="9.6" fill="#1e293b">+ DesiredSpeedV0 / SafeTimeHeadwayT / MinJamGapS0: double</text>
+    <text x="8" y="56" font-size="9.6" fill="#1e293b">+ MaxAccelA / ComfortDecelB / Delta: double</text>
+    <line x1="0" y1="64" x2="348" y2="64" stroke="#fde68a"/>
+    <text x="8" y="80" font-size="9.6" fill="#0f172a">+ ComputeDesiredDynamicGap(v, dv): double</text>
+    <text x="8" y="95" font-size="9.6" fill="#0f172a">+ ComputeFreeRoadAcceleration(v): double</text>
+    <text x="8" y="110" font-size="9.6" fill="#0f172a">+ ComputeAcceleration(v, gapS, dv): double</text>
+  </g>
+
+  <g transform="translate(1070,620)">
+    <rect width="348" height="92" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="3"/>
+    <rect width="348" height="22" fill="#475569"/>
+    <text x="174" y="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">IdmKinematicsIntegrator</text>
+    <text x="8" y="40" font-size="9.8" fill="#1e293b">+ Scheme: IntegrationScheme {ExplicitEuler | HeunRk2}</text>
+    <line x1="0" y1="49" x2="348" y2="49" stroke="#cbd5e1"/>
+    <text x="8" y="66" font-size="9.8" fill="#0f172a">+ Step(cur: KinematicState, p: IdmParameters,</text>
+    <text x="16" y="81" font-size="9.8" fill="#0f172a">dt: double, leadRearS: double?, leadV: double)</text>
+  </g>
+
+  <g transform="translate(20,655)">
+    <rect width="290" height="122" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" rx="3"/>
+    <rect width="290" height="26" fill="#d97706"/>
+    <text x="145" y="11" text-anchor="middle" fill="#fef3c7" font-size="9">«struct, value object»</text>
+    <text x="145" y="22" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Vector2D</text>
+    <text x="8" y="42" font-size="9.6" fill="#1e293b">+ X: double {get} / + Y: double {get}</text>
+    <line x1="0" y1="50" x2="290" y2="50" stroke="#fde68a"/>
+    <text x="8" y="66" font-size="9.6" fill="#0f172a">+ Norm(): double / + Normalized(): Vector2D</text>
+    <text x="8" y="81" font-size="9.6" fill="#0f172a">+ Dot(other: Vector2D): double</text>
+    <text x="8" y="96" font-size="9.6" fill="#0f172a" text-decoration="underline">+ operator +(a,b), -(a,b), *(v,k), /(v,d)</text>
+    <text x="8" y="111" font-size="9.6" fill="#0f172a">+ NearEquals(other: Vector2D, eps): bool</text>
+  </g>
+
+  <g transform="translate(335,655)">
+    <rect width="298" height="122" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" rx="3"/>
+    <rect width="298" height="26" fill="#d97706"/>
+    <text x="149" y="11" text-anchor="middle" fill="#fef3c7" font-size="9">«value object, immutable»</text>
+    <text x="149" y="22" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">KinematicState</text>
+    <text x="8" y="42" font-size="9.6" fill="#1e293b">+ PositionS: double [m]</text>
+    <text x="8" y="56" font-size="9.6" fill="#1e293b">+ SpeedV: double [m/s &gt;= 0]</text>
+    <text x="8" y="70" font-size="9.6" fill="#1e293b">+ AccelerationA: double [m/s²]</text>
+    <line x1="0" y1="78" x2="298" y2="78" stroke="#fde68a"/>
+    <text x="8" y="94" font-size="9.6" fill="#0f172a">+ SpecificKineticEnergy(): double</text>
+    <text x="8" y="110" font-size="9.6" fill="#0f172a">+ ComputeStoppingDistance(b): double</text>
+  </g>
+
+  <!-- RELATIONSHIP CONNECTORS -->
+  <!-- 1. Inheritance (<|--) Vehicle <- Car, Bus, Motorbike -->
+  <line x1="722" y1="705" x2="780" y2="652" stroke="#1e293b" stroke-width="1.7" marker-end="url(#inh)"/>
+  <line x1="853" y1="705" x2="853" y2="652" stroke="#1e293b" stroke-width="1.7" marker-end="url(#inh)"/>
+  <line x1="987" y1="705" x2="925" y2="652" stroke="#1e293b" stroke-width="1.7" marker-end="url(#inh)"/>
+
+  <!-- 2. Realization (<|..) Strategies -> ISignalControlPolicy -->
+  <line x1="1121" y1="222" x2="1180" y2="180" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+  <line x1="1242" y1="222" x2="1242" y2="180" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+  <line x1="1364" y1="222" x2="1305" y2="180" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+
+  <!-- Realization (<|..) States -> ITrafficLightState -->
+  <line x1="766" y1="392" x2="820" y2="354" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+  <line x1="877" y1="392" x2="877" y2="354" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+  <line x1="993" y1="392" x2="930" y2="354" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+
+  <!-- Realization (<|..) MixedUrbanVehicleFactory -> IVehicleFactory -->
+  <line x1="152" y1="375" x2="152" y2="344" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#real)"/>
+
+  <!-- 3. Composition (*--) Intersection *-- 4 ApproachLane & Intersection *-- 2 TrafficLight -->
+  <line x1="475" y1="415" x2="475" y2="490" stroke="#0f172a" stroke-width="2" marker-start="url(#comp)"/>
+  <text x="483" y="458" font-size="10" font-weight="bold" fill="#0f172a">1  *--  4 (Composition)</text>
+
+  <line x1="365" y1="415" x2="210" y2="505" stroke="#0f172a" stroke-width="2" marker-start="url(#comp)"/>
+  <text x="235" y="455" font-size="10" font-weight="bold" fill="#0f172a">1 *-- 2</text>
+
+  <!-- 4. Aggregation (o--) ApproachLane o-- 0..* Vehicle -->
+  <line x1="635" y1="555" x2="680" y2="555" stroke="#0f172a" stroke-width="2" marker-start="url(#aggr)"/>
+  <text x="636" y="544" font-size="9.5" font-weight="bold" fill="#0f172a">0..*</text>
+
+  <!-- 5. Association (-->) Runner -> Observer, Runner -> Controller, Controller -> Policy, Controller -> State -->
+  <line x1="335" y1="108" x2="385" y2="108" stroke="#334155" stroke-width="1.6" marker-end="url(#assoc)"/>
+  <text x="342" y="100" font-size="9.5" fill="#334155">0..*</text>
+
+  <line x1="335" y1="185" x2="705" y2="145" stroke="#334155" stroke-width="1.6" marker-end="url(#assoc)"/>
+  <line x1="1015" y1="115" x2="1070" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#assoc)"/>
+  <text x="1024" y="108" font-size="9.5" fill="#334155">1</text>
+
+  <line x1="865" y1="208" x2="865" y2="250" stroke="#334155" stroke-width="1.6" marker-end="url(#assoc)"/>
+  <text x="872" y="234" font-size="9.5" fill="#334155">1 state</text>
+
+  <line x1="150" y1="220" x2="150" y2="262" stroke="#334155" stroke-width="1.6" marker-end="url(#assoc)"/>
+
+  <!-- 6. Dependency (..>) Vehicle ..> IdmKinematicsIntegrator, Vehicle --> IdmParameters & KinematicState -->
+  <line x1="1020" y1="540" x2="1070" y2="540" stroke="#334155" stroke-width="1.5" marker-end="url(#assoc)"/>
+  <line x1="1020" y1="615" x2="1070" y2="650" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+  <text x="1023" y="626" font-size="9" fill="#475569">«use»</text>
+  <line x1="680" y1="625" x2="633" y2="685" stroke="#334155" stroke-width="1.5" marker-end="url(#assoc)"/>
+
+  <!-- Legend Footer for 6 UML Relationships -->
+  <rect x="20" y="805" width="1400" height="118" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" rx="6"/>
+  <text x="38" y="828" font-family="Segoe UI" font-size="12.5" font-weight="bold" fill="#0f172a">CHÚ GIẢI KIỂM TOÁN 6 QUAN HỆ UML 2.5 &amp; VÒNG ĐỜI THAM CHIẾU TRONG MÃ NGUỒN C# (TIÊU CHÍ 4.1):</text>
+  <text x="38" y="852" font-family="Segoe UI" font-size="11" fill="#1e293b">1. Inheritance (&lt;|--): Car, Bus, Motorbike kế thừa lớp trừu tượng Vehicle (Is-A, thỏa LSP, 0 dùng is/as downcast).</text>
+  <text x="38" y="872" font-family="Segoe UI" font-size="11" fill="#1e293b">2. Realization (&lt;|..): 3 lớp Policy hiện thực ISignalControlPolicy; 3 lớp Phase hiện thực ITrafficLightState; Views hiện thực ISimulationObserver.</text>
+  <text x="38" y="892" font-family="Segoe UI" font-size="11" fill="#1e293b">3. Composition (*-- chặt): Intersection khởi tạo new trực tiếp 4 ApproachLane &amp; 2 TrafficLight trong Constructor (cùng vòng đời).</text>
+  <text x="740" y="852" font-family="Segoe UI" font-size="11" fill="#1e293b">4. Aggregation (o-- lỏng): ApproachLane nhận đối tượng Vehicle tạo từ IVehicleFactory bên ngoài (TryEnqueueVehicle / rời làn).</text>
+  <text x="740" y="872" font-family="Segoe UI" font-size="11" fill="#1e293b">5. Association (— bền): SimulationRunner giữ tham chiếu bền tới TrafficLightController, IVehicleFactory, IRandomGenerator &amp; Observers.</text>
+  <text x="740" y="892" font-family="Segoe UI" font-size="11" fill="#1e293b">6. Dependency (..&gt; tạm): Vehicle.UpdateDynamics(...) nhận IdmKinematicsIntegrator qua tham số phương thức; BenchmarkEngine ..&gt; SimulationConfig.</text>
+</svg>
