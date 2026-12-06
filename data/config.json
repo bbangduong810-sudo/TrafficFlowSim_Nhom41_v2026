@@ -1,0 +1,31 @@
+{
+  "defaultPresetFile": "02_urban_rush_hour.json",
+  "presetsRelativeFolder": "data/presets",
+  "exportRelativeFolder": "outputs",
+  "defaultUiRefreshIntervalMs": 40,
+  "benchmarkSizesN": [60, 150, 300, 500],
+  "defaultScenario": {
+    "scenarioName": "02 - Kịch bản Điển hình: Giờ cao điểm Đô thị (Urban Rush Hour)",
+    "description": "Lưu lượng bất đối xứng trục Bắc-Nam cao gấp 3 lần Đông-Tây, dòng xe hỗn hợp Việt Nam (50% Xe máy, 40% Ô tô, 10% Xe buýt).",
+    "policyCode": "MAX_PRESSURE",
+    "integratorScheme": "HeunRk2",
+    "timeStepSeconds": 0.20,
+    "maxSimulationSteps": 1800,
+    "randomSeed": 202641,
+    "maxTargetVehicles": 0,
+    "laneLengthMeters": 240.0,
+    "stopLinePositionMeters": 108.0,
+    "saturationFlowVehPerHour": 1800.0,
+    "northArrivalVehPerHour": 780.0,
+    "southArrivalVehPerHour": 740.0,
+    "eastArrivalVehPerHour": 260.0,
+    "westArrivalVehPerHour": 240.0,
+    "carShare": 0.40,
+    "busShare": 0.10,
+    "motorbikeShare": 0.50,
+    "northSouthGreenSeconds": 24.0,
+    "eastWestGreenSeconds": 22.0,
+    "yellowSeconds": 3.0,
+    "allRedSeconds": 2.0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "id": "REF-IDM-2000",
+      "citation": "Treiber, M., Hennecke, A., & Helbing, D. (2000). Congested traffic states in empirical observations and microscopic simulations. Physical Review E, 62(2), 1805-1824.",
+      "equation": "dv/dt = a_max * [1 - (v/v0)^4 - (s*(v, dv)/s)^2], free-road exact integral: (v0 / (4*a_max)) * [ln((1+u)/(1-u)) + 2*arctan(u)] = t",
+      "testCases": [
+        { "v0_mps": 15.0, "aMax_mps2": 2.0, "t_s": 4.0, "exactSpeed_mps": 7.697455312095 }
+      ]
+    },
+    {
+      "id": "REF-WEBSTER-1958",
+      "citation": "Webster, F. V. (1958). Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London.",
+      "equation": "C_opt = (1.5 * L + 5) / (1 - Y), g_i = (y_i / Y) * (C_opt - L)",
+      "testCases": [
+        { "L_s": 10.0, "y_NS": 0.30, "y_EW": 0.20, "Y_sum": 0.50, "C_opt_s": 40.0, "G_NS_s": 18.0, "G_EW_s": 12.0 },
+        { "L_s": 10.0, "y_NS": 0.35, "y_EW": 0.25, "Y_sum": 0.60, "C_opt_s": 50.0, "G_NS_s": 23.333333, "G_EW_s": 16.666667 }
+      ]
+    },
+    {
+      "id": "REF-VARAIYA-2013",
+      "citation": "Varaiya, P. (2013). Max pressure control of a network of signalized intersections. Transportation Research Part C, 36, 177-195.",
+      "equation": "P_axis(t) = sum_{v in Queue_axis} PCU(v) * (1 + beta * wait_v)"
+    }
+  ]
+}
